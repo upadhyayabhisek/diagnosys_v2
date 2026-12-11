@@ -43,10 +43,11 @@ const reportRef = ref<HTMLElement | null>(null);
 
 const downloadPDF = () => {
   if (!props.reportId) {
-    alert("Report ID not found");
+    alert("Report ID not found. Please wait a moment or try refreshing.");
     return;
   }
-  const numericId = props.reportId.match(/\d+/)?.[0];
+  const stringId = String(props.reportId);
+  const numericId = stringId.match(/\d+/)?.[0];
 
   if (!numericId) {
     alert("Invalid Report ID format");
